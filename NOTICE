@@ -1,0 +1,41 @@
+DPAPI Passphrase Vault PoC
+Copyright (c) 2026-present Lars Grove Mortensen
+
+This project is licensed under the MIT License.
+
+This repository contains a small proof of concept demonstrating a local
+developer secrets vault model for Windows and PHP. It combines Windows DPAPI
+LocalMachine protection with a passphrase-gated libsodium encryption layer.
+
+This project is provided for educational and experimental purposes only. It is
+not intended to be used as production-ready vault software, password manager
+software, credential management infrastructure, or a substitute for a reviewed
+security product.
+
+The code intentionally favors readability and inspectability over abstraction.
+Consumers of this code are responsible for reviewing, adapting, hardening, and
+testing it before using any derived approach with real secrets.
+
+Security notes:
+
+- Do not expose the demo scripts on a public web server.
+- Do not commit generated vault files, encrypted blobs, passphrases, tokens, or
+  real credentials.
+- Do not treat DPAPI LocalMachine as user-bound isolation.
+- Do not assume the included access control logic is sufficient for all
+  environments.
+- Do not use the proof-of-concept passphrase flow as-is in a public or shared
+  HTTP context.
+- Review filesystem permissions, Windows identity boundaries, backup behavior,
+  logging behavior, and operational recovery before adapting the idea.
+
+Third-party technology references:
+
+- PHP: https://www.php.net/
+- libsodium: https://libsodium.org/
+- Windows Data Protection API (DPAPI): Microsoft Windows platform technology
+
+No third-party source code is included in this repository unless explicitly
+stated elsewhere.
+
+See LICENSE for the full MIT License text.
